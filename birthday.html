@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1.0">
+
+<title>
+Happy Birthday
+</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+height:100vh;
+
+overflow:hidden;
+
+background:#2b2d42;
+
+font-family:
+'Press Start 2P',
+cursive;
+
+display:flex;
+
+justify-content:center;
+align-items:center;
+
+position:relative;
+
+}
+
+/* STAR */
+
+.star{
+
+position:absolute;
+
+width:4px;
+height:4px;
+
+background:white;
+
+animation:
+blink 2s infinite;
+
+}
+
+@keyframes blink{
+
+50%{
+opacity:.2;
+}
+
+}
+
+/* PIXEL CONFETTI */
+
+.confetti{
+
+position:absolute;
+
+width:10px;
+height:10px;
+
+animation:
+fall linear forwards;
+
+}
+
+@keyframes fall{
+
+from{
+
+transform:
+translateY(-20px);
+
+}
+
+to{
+
+transform:
+translateY(
+110vh
+)
+rotate(
+360deg
+);
+
+}
+
+}
+
+/* CARD */
+
+.card{
+
+width:min(
+760px,
+92vw
+);
+
+background:#f8f1d4;
+
+border:
+6px solid #7f5539;
+
+padding:42px;
+
+box-shadow:
+10px 10px 0 black;
+
+text-align:center;
+
+z-index:10;
+
+}
+
+/* TITLE */
+
+.title{
+
+font-size:24px;
+
+line-height:1.8;
+
+color:#5c4033;
+
+margin-bottom:28px;
+
+text-shadow:
+4px 4px 0 white;
+
+}
+
+/* GIFTS */
+
+.gifts{
+
+display:flex;
+
+justify-content:center;
+
+gap:18px;
+
+margin-bottom:30px;
+
+font-size:28px;
+
+opacity:0;
+
+transform:
+translateY(12px);
+
+transition:.6s;
+
+}
+
+.gifts.show{
+
+opacity:1;
+
+transform:
+translateY(0);
+
+}
+
+/* TYPEWRITER */
+
+.message{
+
+font-size:10px;
+
+line-height:2.4;
+
+color:#7f5539;
+
+min-height:160px;
+
+margin-bottom:30px;
+
+white-space:pre-line;
+
+}
+
+/* BUTTON */
+
+.btn{
+
+padding:
+
+18px 22px;
+
+background:#fff6d6;
+
+border:
+4px solid #7f5539;
+
+font-family:inherit;
+
+font-size:10px;
+
+cursor:pointer;
+
+box-shadow:
+4px 4px 0 black;
+
+display:none;
+
+}
+
+.btn.show{
+
+display:inline-block;
+
+}
+
+/* FINAL GIFT */
+
+.popup{
+
+position:fixed;
+
+inset:0;
+
+background:
+rgba(
+0,0,0,.7
+);
+
+display:flex;
+
+justify-content:center;
+align-items:center;
+
+opacity:0;
+
+pointer-events:none;
+
+transition:.4s;
+
+z-index:999;
+
+}
+
+.popup.show{
+
+opacity:1;
+
+pointer-events:auto;
+
+}
+
+.popupCard{
+
+width:min(
+700px,
+90vw
+);
+
+max-height:85vh;
+
+overflow-y:auto;
+
+background:#f8f1d4;
+
+border:
+6px solid #7f5539;
+
+padding:30px;
+
+text-align:center;
+
+box-shadow:
+10px 10px 0 black;
+
+/* pixel scroll */
+
+scrollbar-width:
+thin;
+
+}
+
+/* Chrome */
+
+.popupCard::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+.popupCard::-webkit-scrollbar-track{
+
+background:#fff6d6;
+
+border-left:
+3px solid #7f5539;
+
+}
+
+.popupCard::-webkit-scrollbar-thumb{
+
+background:#7f5539;
+
+}
+
+/* GIFT IMAGE */
+
+.giftImage{
+
+width:100%;
+
+max-height:300px;
+
+object-fit:contain;
+
+margin-bottom:20px;
+
+border:
+5px solid #7f5539;
+
+box-shadow:
+6px 6px 0 black;
+
+background:white;
+
+}
+
+.popupText{
+
+font-size:10px;
+
+line-height:2.2;
+
+color:#7f5539;
+
+margin-top:20px;
+
+}
+
+/* MOBILE */
+
+@media(
+max-width:768px
+){
+
+.card{
+
+padding:28px;
+
+}
+
+.title{
+
+font-size:16px;
+
+}
+
+.message{
+
+font-size:8px;
+
+}
+
+.btn{
+
+font-size:8px;
+
+}
+
+.gifts{
+
+font-size:22px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="title">
+
+SELAMAT<br>
+ULANG TAHUN 🎂
+
+</div>
+
+<div class="gifts"
+id="gifts">
+
+🎁 🌸 ⭐
+
+</div>
+
+<div class="message"
+id="message">
+
+</div>
+
+<button
+class="btn"
+id="giftBtn">
+
+PENCET INI 🎁
+
+</button>
+
+</div>
+
+<div class="popup"
+<div class="popup"
+id="popup">
+
+<div class="popupCard">
+
+
+<img
+
+src="assets/image/gift.png"
+
+class="giftImage"
+
+>
+
+<div class="popupText">
+
+Untuk kamu, seseorang yg telah menjadi hangat untukku
+Selamat ulang tahun ya!!
+
+Dunia aku yg selama ini abu-abu, kembali berwarna setelah ketemu kamu!
+Kamu membuat aku lebih baik, ketika aku sedang merasa dibawah
+Kamu udah jadi tempat aman, didunia yang penuh akan ancaman
+
+Terimakasih telah hadir buat aku!!!
+Semoga hadirnya kamu, akan selalu ada di hari-hari berikutnya!!!
+Aku sangat bersyukur bahwa aku yg rapuh ini, bisa bertemu sosok seindah kamu!!
+
+Di usia sekarang ini, mungkin ada banyak hal yang terasa berbeda.
+Ada harapan yang belum tercapai, langkah yang masih ragu, atau hal-hal yang diam-diam membuat takut.
+
+Tidak apa-apa jika belum tahu semua jawabannya.
+Tidak apa-apa jika jalannya belum sepenuhnya jelas.
+
+Kamu tidak harus memiliki semuanya hari ini.
+
+Yang penting, kamu sudah berjalan sejauh ini.
+Kamu sudah bertahan, berusaha, dan tetap melangkah sampai di titik ini.
+
+Remember, 
+youre braver than you believe, 
+stronger than you seem, 
+smarter than you think, 
+and loved more than you know.
+
+I LOVE YOU.
+Dan aku harap tahun ini akan membawa banyak kesenangan, kekuatan, dan segalanya yg kamu doakan selama ini.
+Selamat ulang tahun. Buat kamu yg aku cintai.
+
+*Foto kita yg berdua cuma dikit, minggu ini kita banyakin foto berdua ya hehehe
+
+
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* stars */
+
+for(
+let i=0;
+i<70;
+i++
+){
+
+const s=
+document.createElement(
+"div"
+);
+
+s.className=
+"star";
+
+s.style.left=
+Math.random()*100+
+"%";
+
+s.style.top=
+Math.random()*100+
+"%";
+
+document.body
+.appendChild(s);
+
+}
+
+/* confetti */
+
+setInterval(()=>{
+
+const c=
+document.createElement(
+"div"
+);
+
+c.className=
+"confetti";
+
+c.style.left=
+Math.random()*100+
+"%";
+
+c.style.background=
+
+[
+"#ffd166",
+"#ef476f",
+"#06d6a0",
+"#ffffff"
+]
+
+[
+Math.floor(
+Math.random()*4
+)
+
+];
+
+c.style.animationDuration=
+
+2+
+Math.random()*3+
+"s";
+
+document.body
+.appendChild(c);
+
+setTimeout(()=>{
+
+c.remove();
+
+},5000);
+
+},120);
+
+/* gifts */
+
+setTimeout(()=>{
+
+document
+.getElementById(
+"gifts"
+)
+
+.classList.add(
+"show"
+);
+
+},800);
+
+/* typewriter */
+
+const text=
+
+`🎁 May your birthday be filled with love, joy, and laughter.
+
+🌸 Setiap momen bersama kamu adalah emas, nikmati hari spesial ini sepenuhnya ya!
+
+⭐ Karena kamu pantas mendapatkannya
+
+
+Hari ini dunia bertambah satu hari bersamamu.
+
+Dan semoga ada lebih banyak kebahagiaan,
+,
+serta semua hal luar biasa yang datang untukmu ✨`;
+
+let i=0;
+
+function type(){
+
+if(
+i<text.length
+){
+
+message.innerHTML+=
+
+text.charAt(i);
+
+i++;
+
+setTimeout(
+type,
+40
+);
+
+}
+
+else{
+
+giftBtn.classList.add(
+"show"
+);
+
+}
+
+}
+
+setTimeout(
+type,
+1500
+);
+
+/* popup */
+
+giftBtn.onclick=()=>{
+
+popup.classList.add(
+"show"
+);
+
+};
+
+popup.onclick=()=>{
+
+popup.classList.remove(
+"show"
+);
+
+};
+
+</script>
+
+</body>
+
+</html>

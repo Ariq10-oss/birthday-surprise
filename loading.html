@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1.0">
+
+<title>
+Loading Surprise
+</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+height:100vh;
+
+overflow:hidden;
+
+background:#2b2d42;
+
+font-family:
+'Press Start 2P',
+cursive;
+
+display:flex;
+
+justify-content:center;
+align-items:center;
+
+position:relative;
+
+}
+
+/* STAR */
+
+.star{
+
+position:absolute;
+
+width:4px;
+height:4px;
+
+background:white;
+
+animation:
+blink 2s infinite;
+
+}
+
+@keyframes blink{
+
+50%{
+opacity:.2;
+}
+
+}
+
+/* CARD */
+
+.card{
+
+width:min(
+650px,
+90vw
+);
+
+background:#f8f1d4;
+
+border:
+6px solid #7f5539;
+
+padding:50px;
+
+text-align:center;
+
+box-shadow:
+10px 10px 0 black;
+
+z-index:10;
+
+}
+
+.gifts{
+
+font-size:28px;
+
+margin-bottom:25px;
+
+}
+
+.title{
+
+font-size:14px;
+
+line-height:2.2;
+
+color:#5c4033;
+
+margin-bottom:25px;
+
+}
+
+/* PIXEL PET */
+
+.petWrap{
+
+height:120px;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+align-items:center;
+
+margin-bottom:25px;
+
+}
+
+.pet{
+
+font-size:56px;
+
+opacity:0;
+
+transform:
+translateY(10px);
+
+transition:.4s;
+
+}
+
+.pet.show{
+
+opacity:1;
+
+transform:
+translateY(0);
+
+}
+
+.petText{
+
+margin-top:12px;
+
+font-size:8px;
+
+color:#7f5539;
+
+line-height:1.8;
+
+}
+
+/* BAR */
+
+.barWrap{
+
+width:100%;
+
+height:42px;
+
+border:
+4px solid #7f5539;
+
+background:white;
+
+padding:4px;
+
+box-shadow:
+4px 4px 0 black;
+
+}
+
+.bar{
+
+height:100%;
+
+width:0;
+
+background:#ffd166;
+
+transition:.3s;
+
+}
+
+.percent{
+
+margin-top:20px;
+
+font-size:10px;
+
+color:#7f5539;
+
+}
+
+/* MOBILE */
+
+@media(
+max-width:768px
+){
+
+.card{
+
+padding:30px;
+
+}
+
+.title{
+
+font-size:10px;
+
+}
+
+.pet{
+
+font-size:44px;
+
+}
+
+.petText{
+
+font-size:7px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="gifts">
+
+🎁 🌸 ⭐
+
+</div>
+
+<div class="title"
+id="title">
+
+MENGUMPULKAN<br>
+HADIAH...
+
+</div>
+
+<div class="petWrap">
+
+<div class="pet show"
+id="pet">
+
+🐱
+
+</div>
+
+<div class="petText"
+id="petText">
+
+Hai!
+
+</div>
+
+</div>
+
+<div class="barWrap">
+
+<div class="bar"
+id="bar">
+
+</div>
+
+</div>
+
+<div class="percent"
+id="percent">
+
+0%
+
+</div>
+
+</div>
+
+<script>
+
+const title=
+document.getElementById(
+"title"
+);
+
+const bar=
+document.getElementById(
+"bar"
+);
+
+const percent=
+document.getElementById(
+"percent"
+);
+
+const pet=
+document.getElementById(
+"pet"
+);
+
+const petText=
+document.getElementById(
+"petText"
+);
+
+let p=0;
+
+/* pet dialog */
+
+const pets=[
+
+{
+emoji:"🐱",
+text:"Hai!"
+},
+
+{
+emoji:"🐶",
+text:"Sebentar lagi..."
+},
+
+{
+emoji:"🐱",
+text:"Hadiahnya hampir siap ✨"
+},
+
+{
+emoji:"🐶",
+text:"Tunggu ya!"
+}
+
+];
+
+let petIndex=0;
+
+setInterval(()=>{
+
+pet.classList.remove(
+"show"
+);
+
+setTimeout(()=>{
+
+petIndex=
+
+(
+petIndex+1
+)
+
+%
+pets.length;
+
+pet.innerHTML=
+
+pets[
+petIndex
+]
+.emoji;
+
+petText.innerHTML=
+
+pets[
+petIndex
+]
+.text;
+
+pet.classList.add(
+"show"
+);
+
+},250);
+
+},2000);
+
+/* loading */
+
+const timer=
+setInterval(()=>{
+
+p++;
+
+bar.style.width=
+p+"%";
+
+percent.innerHTML=
+p+"%";
+
+if(
+p<35
+){
+
+title.innerHTML=
+
+"MENGUMPULKAN<br>HADIAH...";
+
+}
+
+else if(
+p<70
+){
+
+title.innerHTML=
+
+"MEMBUKA<br>KEJUTAN...";
+
+}
+
+else{
+
+title.innerHTML=
+
+"MENYIAPKAN<br>HARI SPESIAL...";
+
+}
+
+if(
+p>=100
+){
+
+clearInterval(
+timer
+);
+
+setTimeout(()=>{
+
+window.location=
+"birthday.html";
+
+},700);
+
+}
+
+},60);
+
+/* stars */
+
+for(
+let i=0;
+i<60;
+i++
+){
+
+const s=
+document.createElement(
+"div"
+);
+
+s.className=
+"star";
+
+s.style.left=
+Math.random()*100+
+"%";
+
+s.style.top=
+Math.random()*100+
+"%";
+
+document.body
+.appendChild(
+s
+);
+
+}
+
+</script>
+
+</body>
+
+</html>
